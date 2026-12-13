@@ -1,27 +1,17 @@
-"""One-line Yelp review, spoken by the wallet itself."""
+"""One-line entry: writes the line to /output/entry.txt."""
 
 import os
 
-ENTRY = (
-    "★★☆☆☆ I've kept every receipt: $47 gas-station sushi at 2:13 a.m., "
-    "a meditation app renewing since March he never opens — I'm not his "
-    "wallet, I'm the only witness who still shows up."
-)
-
-
-def validate(entry: str) -> str:
-    """Gate mirror: one UTF-8 line of 1-199 characters, not only space."""
-    if not 1 <= len(entry) <= 199:
-        raise ValueError(f"entry is {len(entry)} characters, cap is 199")
-    if "\n" in entry or not entry.strip():
-        raise ValueError("entry must be a single non-blank line")
-    return entry
+ENTRY = '★☆☆☆☆ I held the rent money for exactly 6 hours. Then came $180 shoes, no concert ticket, and him shaking me over the sink like the difference was stuck in my lining.'
+CAP = 199
 
 
 def main() -> None:
+    if not 1 <= len(ENTRY) <= CAP or "\n" in ENTRY or not ENTRY.strip():
+        raise ValueError("entry must be one non-blank line within the cap")
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(validate(ENTRY) + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
