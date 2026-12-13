@@ -1,17 +1,19 @@
-"""A wallet files its one-star review, rebuilt after round 1.
+"""A wallet files its two-star review after round 2.
 
-The first entry listed receipts and ended on sentiment; it landed near
-the middle of a 4,450-entry field. This rebuild keeps a single scene:
-rent money held for exactly six hours, $180 shoes, no concert ticket,
-and an owner shaking the wallet over a sink for the difference.
+Round 1 listed receipts and ended on sentiment (rank 1110 of 4450).
+Round 2 dropped the forgotten subscription the brief demands and fell
+to 2158 of 5110. This rebuild from zero keeps one physical scene --
+shaken over a sink at 1:38 a.m. for dumpling money -- and restores
+the $12.99 meditation app renewing since March, so the impulse buy
+and the subscription collide in a single sting: let go, it said.
 """
 
 from pathlib import Path
 
 REVIEW = (
-    "★☆☆☆☆ I held the rent money for exactly 6 hours. Then came $180 "
-    "shoes, no concert ticket, and him shaking me over the sink like "
-    "the difference was stuck in my lining."
+    "★★☆☆☆ He shook me over the sink at 1:38 a.m. for $67 dumpling "
+    "money; his $12.99 meditation app, renewing since March, told us "
+    "both to let go — I already had."
 )
 LIMIT = 199
 TARGET = Path("/output/entry.txt")
@@ -19,14 +21,16 @@ TARGET = Path("/output/entry.txt")
 
 def check(review: str) -> str:
     """Mirror the gate: one line, inside the limit, rating first."""
-    if not review.startswith("★☆☆☆☆ "):
-        raise ValueError("a one-star review opens with its rating")
+    if not review.startswith("★★☆☆☆ "):
+        raise ValueError("a two-star review opens with its rating")
     if "\n" in review or review != review.strip() or "  " in review:
         raise ValueError("the review must stay on one clean line")
-    if review.count("★") != 1 or review.count("☆") != 4:
-        raise ValueError("exactly one star was earned, no more")
+    if review.count("★") != 2 or review.count("☆") != 3:
+        raise ValueError("exactly two stars were earned, no more")
     if not 1 <= len(review) <= LIMIT:
         raise ValueError("the review is outside the character limit")
+    if "$67" not in review or "$12.99" not in review:
+        raise ValueError("impulse buy and subscription both stay named")
     return review
 
 
